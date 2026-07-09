@@ -1,0 +1,21 @@
+{% extends 'customer/base.html' %}
+{% block content %}
+  <h2>My Cart</h2>
+  {% if orders %}
+    <div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:20px;">
+      {% for order in orders %}
+        <div class="card">
+          <img src="{{ order.product.image.url }}" alt="{{ order.product.name }}">
+          <div class="card-body">
+            <h3>{{ order.product.name }}</h3>
+            <p>Quantity: {{ order.quantity }}</p>
+            <p>Total Price: ₹{{ order.total_price }}</p>
+            <a href="{% url 'payment' order.id %}" class="btn btn-success">Buy Now</a>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p>No cart items are there.</p>
+  {% endif %}
+{% endblock %}

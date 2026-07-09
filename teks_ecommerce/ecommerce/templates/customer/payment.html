@@ -1,0 +1,8 @@
+{% extends 'customer/base.html' %}
+
+{% block content %}
+
+<h2>You have successfully purchased {{ order.product.name }}</h2>
+<p>Amount: {{ order.total_price }}</p>
+
+{% endblock %}
